@@ -23,6 +23,12 @@ dropped as the notebook describes).
 
 ![Tableau dashboard: KPI tiles, genre and platform sales, industry lifecycle](screenshots/tableau_dashboard.png)
 
+**This screenshot predates a fix: its sales totals are 4x too high.** The
+regional columns are pivoted, so each title appears on four rows and its
+`Global_Sales` was added four times. The workbook now uses `[Global_Sales] / 4`,
+so Total Sales should read about 8,820M units instead of 35,280M. Rankings were
+not affected.
+
 **Key printed results**
 
 ![Notebook output: dataset size, leakage check, model R-squared, forecast, Tableau export](screenshots/notebook_key_results.png)

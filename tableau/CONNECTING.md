@@ -43,6 +43,15 @@ Detail views: **Genre Sales**, **Platform Sales**, **Publisher Bubble**,
 **Regional Trend**, **Manufacturer Trend** (PlayStation / Xbox / Nintendo),
 **Industry Lifecycle**.
 
+## Why Global Sales is divided by 4
+
+The four regional columns are pivoted into rows for **Regional Trend**, so each
+title has four rows and `Global_Sales` repeats on all of them. The **Global
+Sales** field is `[Global_Sales] / 4`, which makes totals match the notebook
+(8,820M units for titles with a year). To compare regions, use **Sales** (the
+pivoted values), not Global Sales. **KPI Total Games** counts distinct names, so
+a game released on several platforms counts once.
+
 ## Data provenance
 
 The sales figures are VGChartz estimates, not audited numbers, and the

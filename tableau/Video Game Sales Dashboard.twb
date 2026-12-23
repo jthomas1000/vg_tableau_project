@@ -216,7 +216,10 @@
         <calculation class='tableau' formula='COUNTD([Name])' />
       </column>
       <column datatype='string' name='[Genre]' role='dimension' type='nominal' />
-      <column caption='Global Sales' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
+      <column caption='Global Sales (repeated per region row)' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
+      <column caption='Global Sales' datatype='real' name='[Calculation_GlobalSalesPerTitle]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Global_Sales] / 4' />
+      </column>
       <column caption='Region' datatype='string' name='[Pivot Field Names]' role='dimension' type='nominal' />
       <column caption='Sales' datatype='real' name='[Pivot Field Values]' role='measure' type='quantitative' />
       <column datatype='string' name='[Platform]' role='dimension' type='nominal' />
@@ -612,12 +615,15 @@
           </datasources>
           <datasource-dependencies datasource='federated.0f1olp408xptkj175l0xs0ximc1i'>
             <column datatype='string' name='[Genre]' role='dimension' type='nominal' />
-            <column caption='Global Sales' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
+            <column caption='Global Sales' datatype='real' name='[Calculation_GlobalSalesPerTitle]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Global_Sales] / 4' />
+            </column>
+            <column caption='Global Sales (repeated per region row)' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
             <column datatype='string' name='[Platform]' role='dimension' type='nominal' />
             <column datatype='integer' name='[Year]' role='dimension' type='ordinal' />
             <column-instance column='[Genre]' derivation='None' name='[none:Genre:nk]' pivot='key' type='nominal' />
             <column-instance column='[Year]' derivation='None' name='[none:Year:ok]' pivot='key' type='ordinal' />
-            <column-instance column='[Global_Sales]' derivation='Sum' name='[sum:Global_Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_GlobalSalesPerTitle]' derivation='Sum' name='[sum:Calculation_GlobalSalesPerTitle:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
           <filter class='categorical' column='[federated.0f1olp408xptkj175l0xs0ximc1i].[Action (Platform)]'>
             <groupfilter function='level-members' level='[Platform]' user:ui-action-filter='[Action1_D18A589401D740EFBC6909C84050ABA5]' user:ui-enumeration='all' user:ui-marker='enumerate' />
@@ -626,7 +632,7 @@
             <groupfilter function='level-members' level='[none:Year:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
           </filter>
           <shelf-sorts>
-            <shelf-sort-v2 dimension-to-sort='[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Genre:nk]' direction='ASC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Global_Sales:qk]' shelf='rows' />
+            <shelf-sort-v2 dimension-to-sort='[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Genre:nk]' direction='ASC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Calculation_GlobalSalesPerTitle:qk]' shelf='rows' />
           </shelf-sorts>
           <slices>
             <column>[federated.0f1olp408xptkj175l0xs0ximc1i].[Action (Platform)]</column>
@@ -649,7 +655,7 @@
           </pane>
         </panes>
         <rows>[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Genre:nk]</rows>
-        <cols>[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Global_Sales:qk]</cols>
+        <cols>[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Calculation_GlobalSalesPerTitle:qk]</cols>
       </table>
       <simple-id uuid='{9F0766CC-7413-4EB2-B1E1-A8A7AF21D194}' />
     </worksheet>
@@ -663,11 +669,14 @@
             <column caption='Games Released' datatype='integer' name='[Calculation_1716928737398785]' role='measure' type='quantitative'>
               <calculation class='tableau' formula='COUNTD([Name])' />
             </column>
-            <column caption='Global Sales' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
+            <column caption='Global Sales' datatype='real' name='[Calculation_GlobalSalesPerTitle]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Global_Sales] / 4' />
+            </column>
+            <column caption='Global Sales (repeated per region row)' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
             <column datatype='string' name='[Name]' role='dimension' type='nominal' />
             <column datatype='integer' name='[Year]' role='dimension' type='ordinal' />
             <column-instance column='[Year]' derivation='None' name='[none:Year:qk]' pivot='key' type='quantitative' />
-            <column-instance column='[Global_Sales]' derivation='Sum' name='[sum:Global_Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_GlobalSalesPerTitle]' derivation='Sum' name='[sum:Calculation_GlobalSalesPerTitle:qk]' pivot='key' type='quantitative' />
             <column-instance column='[Calculation_1716928737398785]' derivation='User' name='[usr:Calculation_1716928737398785:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
           <aggregation value='true' />
@@ -687,7 +696,7 @@
               <color column='[federated.0f1olp408xptkj175l0xs0ximc1i].[:Measure Names]' />
             </encodings>
           </pane>
-          <pane id='1' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Global_Sales:qk]'>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Calculation_GlobalSalesPerTitle:qk]'>
             <view>
               <breakdown value='auto' />
             </view>
@@ -706,7 +715,7 @@
             </encodings>
           </pane>
         </panes>
-        <rows>([federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Global_Sales:qk] + [federated.0f1olp408xptkj175l0xs0ximc1i].[usr:Calculation_1716928737398785:qk])</rows>
+        <rows>([federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Calculation_GlobalSalesPerTitle:qk] + [federated.0f1olp408xptkj175l0xs0ximc1i].[usr:Calculation_1716928737398785:qk])</rows>
         <cols>[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Year:qk]</cols>
       </table>
       <simple-id uuid='{5F94D391-4798-4152-9CD7-6B3C84307037}' />
@@ -719,7 +728,10 @@
           </datasources>
           <datasource-dependencies datasource='federated.0f1olp408xptkj175l0xs0ximc1i'>
             <column datatype='string' name='[Genre]' role='dimension' type='nominal' />
-            <column caption='Global Sales' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
+            <column caption='Global Sales' datatype='real' name='[Calculation_GlobalSalesPerTitle]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Global_Sales] / 4' />
+            </column>
+            <column caption='Global Sales (repeated per region row)' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
             <column datatype='string' name='[Platform]' role='dimension' type='nominal' />
             <column-instance column='[Genre]' derivation='None' name='[none:Genre:nk]' pivot='key' type='nominal' />
           </datasource-dependencies>
@@ -728,7 +740,7 @@
           </filter>
           <filter class='categorical' column='[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Genre:nk]'>
             <groupfilter count='1' end='top' function='end' units='records' user:ui-marker='end' user:ui-top-by-field='true'>
-              <groupfilter direction='DESC' expression='SUM([Global_Sales])' function='order' user:ui-marker='order'>
+              <groupfilter direction='DESC' expression='SUM([Calculation_GlobalSalesPerTitle])' function='order' user:ui-marker='order'>
                 <groupfilter function='level-members' level='[none:Genre:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
               </groupfilter>
             </groupfilter>
@@ -775,7 +787,10 @@
             <datasource caption='vgsales' name='federated.0f1olp408xptkj175l0xs0ximc1i' />
           </datasources>
           <datasource-dependencies datasource='federated.0f1olp408xptkj175l0xs0ximc1i'>
-            <column caption='Global Sales' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
+            <column caption='Global Sales' datatype='real' name='[Calculation_GlobalSalesPerTitle]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Global_Sales] / 4' />
+            </column>
+            <column caption='Global Sales (repeated per region row)' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
             <column datatype='string' name='[Platform]' role='dimension' type='nominal' />
             <column-instance column='[Platform]' derivation='None' name='[none:Platform:nk]' pivot='key' type='nominal' />
           </datasource-dependencies>
@@ -784,7 +799,7 @@
           </filter>
           <filter class='categorical' column='[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Platform:nk]'>
             <groupfilter count='1' end='top' function='end' units='records' user:ui-marker='end' user:ui-top-by-field='true'>
-              <groupfilter direction='DESC' expression='SUM([Global_Sales])' function='order' user:ui-marker='order'>
+              <groupfilter direction='DESC' expression='SUM([Calculation_GlobalSalesPerTitle])' function='order' user:ui-marker='order'>
                 <groupfilter function='level-members' level='[none:Platform:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
               </groupfilter>
             </groupfilter>
@@ -879,9 +894,12 @@
             <datasource caption='vgsales' name='federated.0f1olp408xptkj175l0xs0ximc1i' />
           </datasources>
           <datasource-dependencies datasource='federated.0f1olp408xptkj175l0xs0ximc1i'>
-            <column caption='Global Sales' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
+            <column caption='Global Sales' datatype='real' name='[Calculation_GlobalSalesPerTitle]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Global_Sales] / 4' />
+            </column>
+            <column caption='Global Sales (repeated per region row)' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
             <column datatype='string' name='[Platform]' role='dimension' type='nominal' />
-            <column-instance column='[Global_Sales]' derivation='Sum' name='[sum:Global_Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_GlobalSalesPerTitle]' derivation='Sum' name='[sum:Calculation_GlobalSalesPerTitle:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
           <filter class='categorical' column='[federated.0f1olp408xptkj175l0xs0ximc1i].[Action (Platform)]'>
             <groupfilter function='level-members' level='[Platform]' user:ui-action-filter='[Action1_D18A589401D740EFBC6909C84050ABA5]' user:ui-enumeration='all' user:ui-marker='enumerate' />
@@ -899,11 +917,11 @@
             </view>
             <mark class='Text' />
             <encodings>
-              <text column='[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Global_Sales:qk]' />
+              <text column='[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Calculation_GlobalSalesPerTitle:qk]' />
             </encodings>
             <customized-label>
               <formatted-text>
-                <run bold='true' fontsize='36'><![CDATA[<[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Global_Sales:qk]>]]></run>
+                <run bold='true' fontsize='36'><![CDATA[<[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Calculation_GlobalSalesPerTitle:qk]>]]></run>
                 <run>Æ&#10;</run>
                 <run fontsize='11'>TOTAL GLOBAL SALES (M UNITS)</run>
               </formatted-text>
@@ -932,14 +950,17 @@
               <calculation class='tableau' formula='CASE [Platform]&#13;&#10;WHEN &apos;Wii&apos; THEN &apos;Nintendo&apos;&#13;&#10;WHEN &apos;NES&apos; THEN &apos;Nintendo&apos;&#13;&#10;WHEN &apos;GB&apos; THEN &apos;Nintendo&apos;&#13;&#10;WHEN &apos;DS&apos; THEN &apos;Nintendo&apos;&#13;&#10;WHEN &apos;SNES&apos; THEN &apos;Nintendo&apos;&#13;&#10;WHEN &apos;GBA&apos; THEN &apos;Nintendo&apos;&#13;&#10;WHEN &apos;3DS&apos; THEN &apos;Nintendo&apos;&#13;&#10;WHEN &apos;N64&apos; THEN &apos;Nintendo&apos;&#13;&#10;WHEN &apos;GC&apos; THEN &apos;Nintendo&apos;&#13;&#10;WHEN &apos;WiiU&apos; THEN &apos;Nintendo&apos;&#13;&#10;WHEN &apos;PS&apos; THEN &apos;Sony&apos;&#13;&#10;WHEN &apos;PS2&apos; THEN &apos;Sony&apos;&#13;&#10;WHEN &apos;PS3&apos; THEN &apos;Sony&apos;&#13;&#10;WHEN &apos;PS4&apos; THEN &apos;Sony&apos;&#13;&#10;WHEN &apos;PSP&apos; THEN &apos;Sony&apos;&#13;&#10;WHEN &apos;PSV&apos; THEN &apos;Sony&apos;&#13;&#10;WHEN &apos;XB&apos; THEN &apos;Microsoft&apos;&#13;&#10;WHEN &apos;X360&apos; THEN &apos;Microsoft&apos;&#13;&#10;WHEN &apos;XOne&apos; THEN &apos;Microsoft&apos;&#13;&#10;WHEN &apos;GEN&apos; THEN &apos;Sega&apos;&#13;&#10;WHEN &apos;DC&apos; THEN &apos;Sega&apos;&#13;&#10;WHEN &apos;SAT&apos; THEN &apos;Sega&apos;&#13;&#10;WHEN &apos;SCD&apos; THEN &apos;Sega&apos;&#13;&#10;WHEN &apos;GG&apos; THEN &apos;Sega&apos;&#13;&#10;WHEN &apos;PC&apos; THEN &apos;PC&apos;&#13;&#10;ELSE &apos;Other&apos;&#13;&#10;END' />
             </column>
             <column datatype='string' name='[Genre]' role='dimension' type='nominal' />
-            <column caption='Global Sales' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
+            <column caption='Global Sales' datatype='real' name='[Calculation_GlobalSalesPerTitle]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Global_Sales] / 4' />
+            </column>
+            <column caption='Global Sales (repeated per region row)' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
             <column datatype='string' name='[Platform]' role='dimension' type='nominal' />
             <column datatype='integer' name='[Year]' role='dimension' type='ordinal' />
-            <column-instance column='[Global_Sales]' derivation='Sum' forecast-column-base='[sum:Global_Sales:qk]' forecast-column-type='forecast-value' name='[fVal:sum:Global_Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_GlobalSalesPerTitle]' derivation='Sum' forecast-column-base='[sum:Calculation_GlobalSalesPerTitle:qk]' forecast-column-type='forecast-value' name='[fVal:sum:Calculation_GlobalSalesPerTitle:qk]' pivot='key' type='quantitative' />
             <column-instance column='[Calculation_1716928411299840]' derivation='None' name='[none:Calculation_1716928411299840:nk]' pivot='key' type='nominal' />
             <column-instance column='[Forecast Indicator]' derivation='None' forecast-column-base='[Forecast Indicator]' forecast-column-type='forecast-indicator' name='[none:Forecast Indicator:nk]' pivot='key' type='nominal' />
             <column-instance column='[Year]' derivation='None' name='[none:Year:ok]' pivot='key' type='ordinal' />
-            <column-instance column='[Global_Sales]' derivation='Sum' name='[sum:Global_Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_GlobalSalesPerTitle]' derivation='Sum' name='[sum:Calculation_GlobalSalesPerTitle:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
           <filter class='categorical' column='[federated.0f1olp408xptkj175l0xs0ximc1i].[Action (Genre)]'>
             <groupfilter function='level-members' level='[Genre]' user:ui-action-filter='[Action1_D18A589401D740EFBC6909C84050ABA5]' user:ui-enumeration='all' user:ui-marker='enumerate' />
@@ -974,7 +995,7 @@
             </encodings>
           </pane>
         </panes>
-        <rows>[federated.0f1olp408xptkj175l0xs0ximc1i].[fVal:sum:Global_Sales:qk]</rows>
+        <rows>[federated.0f1olp408xptkj175l0xs0ximc1i].[fVal:sum:Calculation_GlobalSalesPerTitle:qk]</rows>
         <cols>[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Year:ok]</cols>
         <forecast-specification auto-forecast-agg='true' band-confidence-level='95.000000' enabled='true' fill-type='fill-zero' ignore-last='1' model-type='auto-season' range-type='auto' show-prediction-bands='true' />
       </table>
@@ -988,16 +1009,19 @@
           </datasources>
           <datasource-dependencies datasource='federated.0f1olp408xptkj175l0xs0ximc1i'>
             <column datatype='string' name='[Genre]' role='dimension' type='nominal' />
-            <column caption='Global Sales' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
+            <column caption='Global Sales' datatype='real' name='[Calculation_GlobalSalesPerTitle]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Global_Sales] / 4' />
+            </column>
+            <column caption='Global Sales (repeated per region row)' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
             <column datatype='string' name='[Platform]' role='dimension' type='nominal' />
             <column-instance column='[Platform]' derivation='None' name='[none:Platform:nk]' pivot='key' type='nominal' />
-            <column-instance column='[Global_Sales]' derivation='Sum' name='[sum:Global_Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_GlobalSalesPerTitle]' derivation='Sum' name='[sum:Calculation_GlobalSalesPerTitle:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
           <filter class='categorical' column='[federated.0f1olp408xptkj175l0xs0ximc1i].[Action (Genre)]'>
             <groupfilter function='level-members' level='[Genre]' user:ui-action-filter='[Action1_D18A589401D740EFBC6909C84050ABA5]' user:ui-enumeration='all' user:ui-marker='enumerate' />
           </filter>
           <shelf-sorts>
-            <shelf-sort-v2 dimension-to-sort='[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Platform:nk]' direction='ASC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Global_Sales:qk]' shelf='rows' />
+            <shelf-sort-v2 dimension-to-sort='[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Platform:nk]' direction='ASC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Calculation_GlobalSalesPerTitle:qk]' shelf='rows' />
           </shelf-sorts>
           <slices>
             <column>[federated.0f1olp408xptkj175l0xs0ximc1i].[Action (Genre)]</column>
@@ -1019,7 +1043,7 @@
           </pane>
         </panes>
         <rows>[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Platform:nk]</rows>
-        <cols>[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Global_Sales:qk]</cols>
+        <cols>[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Calculation_GlobalSalesPerTitle:qk]</cols>
       </table>
       <simple-id uuid='{37476523-378A-4CCC-84E0-3AF74C1D5D1D}' />
     </worksheet>
@@ -1031,11 +1055,14 @@
           </datasources>
           <datasource-dependencies datasource='federated.0f1olp408xptkj175l0xs0ximc1i'>
             <column datatype='string' name='[Genre]' role='dimension' type='nominal' />
-            <column caption='Global Sales' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
+            <column caption='Global Sales' datatype='real' name='[Calculation_GlobalSalesPerTitle]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Global_Sales] / 4' />
+            </column>
+            <column caption='Global Sales (repeated per region row)' datatype='real' name='[Global_Sales]' role='measure' type='quantitative' />
             <column datatype='string' name='[Platform]' role='dimension' type='nominal' />
             <column datatype='string' name='[Publisher]' role='dimension' type='nominal' />
             <column-instance column='[Publisher]' derivation='None' name='[none:Publisher:nk]' pivot='key' type='nominal' />
-            <column-instance column='[Global_Sales]' derivation='Sum' name='[sum:Global_Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_GlobalSalesPerTitle]' derivation='Sum' name='[sum:Calculation_GlobalSalesPerTitle:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
           <filter class='categorical' column='[federated.0f1olp408xptkj175l0xs0ximc1i].[Action (Genre)]'>
             <groupfilter function='level-members' level='[Genre]' user:ui-action-filter='[Action1_D18A589401D740EFBC6909C84050ABA5]' user:ui-enumeration='all' user:ui-marker='enumerate' />
@@ -1045,7 +1072,7 @@
           </filter>
           <filter class='categorical' column='[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Publisher:nk]'>
             <groupfilter count='20' end='top' function='end' units='records' user:ui-marker='end' user:ui-top-by-field='true'>
-              <groupfilter direction='DESC' expression='SUM([Global_Sales])' function='order' user:ui-marker='order'>
+              <groupfilter direction='DESC' expression='SUM([Calculation_GlobalSalesPerTitle])' function='order' user:ui-marker='order'>
                 <groupfilter function='level-members' level='[none:Publisher:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
               </groupfilter>
             </groupfilter>
@@ -1066,7 +1093,7 @@
             <mark class='Circle' />
             <encodings>
               <color column='[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Publisher:nk]' />
-              <size column='[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Global_Sales:qk]' />
+              <size column='[federated.0f1olp408xptkj175l0xs0ximc1i].[sum:Calculation_GlobalSalesPerTitle:qk]' />
               <text column='[federated.0f1olp408xptkj175l0xs0ximc1i].[none:Publisher:nk]' />
             </encodings>
             <style>
